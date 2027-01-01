@@ -6,7 +6,7 @@
 - **Pillar:** Projects and milestones
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W05-D01-IG-R (scenario); W05-D02-YT-D (attach as Related video once public); W05-D04-BLOG (otherwise link the published guide in the channel profile). Hold until a destination is ready.
+- **Dependencies:** W05-D01-IG-R (scenario); W05-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ If delivery is the only deadline, your client can’t tell what to review today.
 
 **Description:** Give the client checkpoints before the final deadline. Watch “Plan and review a milestone from both sides” in Related video.
 
-**If the demo isn’t live, use instead:** Find “How to run a milestone review clients can follow” via the channel profile.
+**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
 
 #ProjectMilestones #ClientReviews #FreelanceProjects #Omako

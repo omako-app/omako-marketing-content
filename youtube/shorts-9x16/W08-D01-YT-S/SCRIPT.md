@@ -6,7 +6,7 @@
 - **Pillar:** Documentation
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W08-D01-IG-R (scenario); W08-D02-YT-D (attach as Related video once public); W08-D04-BLOG (otherwise link the published guide in the channel profile). Hold until a destination is ready.
+- **Dependencies:** W08-D01-IG-R (scenario); W08-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ A forwarded portal invite won’t give a colleague their own access. [pause] Con
 
 **Description:** Send a fresh invite to the right person and review outdated access. Watch “Invite the right contact and check their view” in Related video.
 
-**If the demo isn’t live, use instead:** Find “Client portal help guide for Indian freelancers” via the channel profile.
+**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
 
 #ClientAccess #ClientPortal #FreelanceWorkflow #Omako

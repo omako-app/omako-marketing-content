@@ -6,7 +6,7 @@
 - **Pillar:** Client communication
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W01-D01-IG-R (scenario); W01-D02-YT-D (attach as Related video once public); W01-D04-BLOG (otherwise link the published guide in the channel profile and point viewers there in the fallback description). Hold until a destination is ready.
+- **Dependencies:** W01-D01-IG-R (scenario); W01-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ Can you tell which storefront design was approved just by reading the chat? [pau
 
 **Description:** Find the approval on the milestone, alongside the exact submission. Watch “Status updates without the Sunday scramble” in Related video.
 
-**If the demo isn’t live, use instead:** Read “The hidden cost of work spread over chats” for more on keeping client decisions with the work via the channel profile.
+**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
 
 #ClientApprovals #FreelanceProjects #FreelanceIndia #Omako

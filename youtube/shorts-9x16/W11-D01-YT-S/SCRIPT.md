@@ -6,7 +6,7 @@
 - **Pillar:** Onboarding
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W11-D01-IG-R (scenario); W11-D02-YT-D (attach as Related video once public); W11-D04-BLOG (otherwise link the published guide in the channel profile). Hold until a destination is ready.
+- **Dependencies:** W11-D01-IG-R (scenario); W11-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ You don’t need to set up every part of the workspace on your first day. [pause
 
 **Description:** Fill in the workspace basics before adding your first client. Watch “Onboard one client from scratch” in Related video.
 
-**If the demo isn’t live, use instead:** Find “Your first client workflow in Omako” via the channel profile.
+**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
 
 #WorkspaceSetup #FreelanceOnboarding #FirstClient #Omako

@@ -6,7 +6,7 @@
 - **Pillar:** Proposal workflow
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W04-D01-IG-R (scenario); W04-D02-YT-D (attach as Related video once public); W04-D04-BLOG (otherwise link the published guide in the channel profile). Hold until a destination is ready.
+- **Dependencies:** W04-D01-IG-R (scenario); W04-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ Could someone understand your quote without reading the whole chat? [pause] Put 
 
 **Description:** Put scope, pricing and milestones in one proposal. Watch “Build one proposal from discovery notes” in Related video.
 
-**If the demo isn’t live, use instead:** Find “From a vague project brief to a proposal clients can evaluate” via the channel profile.
+**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
 
 #FreelanceProposal #ClientCommunication #FreelancePricing #Omako

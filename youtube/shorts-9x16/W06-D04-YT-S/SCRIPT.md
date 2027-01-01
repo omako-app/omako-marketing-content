@@ -6,7 +6,7 @@
 - **Pillar:** Invoicing and GST
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W06-D03-IG-R (scenario); W06-D02-YT-D (attach as Related video once public); W06-D07-BLOG (otherwise link the published guide in the channel profile). Hold until a destination is ready.
+- **Dependencies:** W06-D03-IG-R (scenario); W06-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ Two open invoices have the same amount. Don’t use the amount alone to match a 
 
 **Description:** Verify the external bank transfer before recording it on an invoice. Watch “Approval to draft to sent invoice” in Related video.
 
-**If the demo isn’t live, use instead:** Find “A month-end invoice reconciliation routine” via the channel profile.
+**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
 
 #BankReconciliation #InvoiceTracking #FreelancePayments #Omako
