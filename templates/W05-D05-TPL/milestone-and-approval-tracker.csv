@@ -1,0 +1,9 @@
+﻿Section,Milestone ID,Output to review,Owner,Dependency,Target,Status,Approver,Version,Decision / evidence,Milestone amount (₹),Usage note
+Blank template,,,,,,,,,,,Enter one record per row. Duplicate this row as needed.
+Illustrative example,NC-01,Mobile landing-page layout,Meera Rao,Copy and images from client,Day 5,Approved,Kavya / Nila Ceramics,v2,AP-08; accepted Day 5,8000,"Illustrative only: all names, businesses, references, dates or timings, and INR amounts in the examples are fictional."
+Illustrative example,NC-02,Editable design and PDF handoff,Meera Rao,NC-01 approval,Day 8,Awaiting approval,Kavya / Nila Ceramics,v1,Pending; review folder NC-02,12000,"Illustrative only: all names, businesses, references, dates or timings, and INR amounts in the examples are fictional."
+Usage notes,,,,,,,,,,,Use the XLSX to edit with formatting and any formulas. Add rows by inserting above the last entry row to extend any totals.
+Usage notes,,,,,,,,,,,CSV: filter Section to Blank template and drop the Section and Usage note columns before importing elsewhere. Replace the empty row or duplicate it. CSV values are plain numbers in INR; it does not recalculate.
+Usage notes,,,,,,,,,,,"Enter one row per milestone. When the asset changes, update its version and ask the approver to review the new version."
+Usage notes,,,,,,,,,,,"Use statuses such as Not started, In progress, Awaiting approval, Approved or Changes requested. Keep evidence links private."
+Usage notes,,,,,,,,,,,Milestone approval in Omako creates a draft invoice. The freelancer reviews it before sending.
