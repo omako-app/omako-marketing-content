@@ -8,7 +8,7 @@ Reconcile cash and confirmed withholding against each invoice without counting a
 
 ## Usage
 
-- Use the XLSX to edit with formatting and any formulas. Add rows by inserting above the last entry row to extend any totals.
+- The Blank template sheet has 24 ready-to-use rows. If you need more, insert a row above the last entry row and copy the Balance formula from the row above into the new row.
 - CSV: filter Section to Blank template and drop the Section and Usage note columns before importing elsewhere. Replace the empty row or duplicate it. CSV values are plain numbers in INR; it does not recalculate.
 - Use one row per invoice. Enter cumulative cash received and confirmed TDS withheld for that invoice, not a new row per receipt.
 - Balance = invoice total minus cash received minus TDS withheld. A negative balance is a cue to check for overpayment, credits or entry errors.
