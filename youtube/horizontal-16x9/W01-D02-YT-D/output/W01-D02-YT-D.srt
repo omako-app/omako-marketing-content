@@ -1,0 +1,92 @@
+1
+00:00:00,264 --> 00:00:02,563
+If your weekly client update starts
+
+2
+00:00:02,563 --> 00:00:05,954
+with a search through chat,
+email, and files,
+
+3
+00:00:06,264 --> 00:00:08,494
+try starting with the project instead.
+
+4
+00:00:09,161 --> 00:00:12,241
+Here is a fictional brand refresh
+in Omako.
+
+5
+00:00:13,770 --> 00:00:18,092
+On the project overview, Rohan
+checks the milestone summary.
+
+6
+00:00:18,586 --> 00:00:20,425
+Brand direction is complete.
+
+7
+00:00:20,931 --> 00:00:23,736
+Label concepts are still in progress.
+
+8
+00:00:23,977 --> 00:00:28,253
+That tells him what moved forward
+and what still needs a closer look.
+
+9
+00:00:29,713 --> 00:00:31,793
+Next, he checks approvals.
+
+10
+00:00:32,034 --> 00:00:35,356
+There is no approval recorded
+for label concepts.
+
+11
+00:00:35,471 --> 00:00:38,575
+The version he shared for review
+is version two,
+
+12
+00:00:38,632 --> 00:00:41,701
+and Priya is the contact
+he is waiting to hear from.
+
+13
+00:00:43,276 --> 00:00:46,069
+In a separate note, he writes three lines.
+
+14
+00:00:46,276 --> 00:00:48,540
+Done: brand direction.
+
+15
+00:00:48,759 --> 00:00:52,862
+Waiting: your decision
+on label concepts, version two.
+
+16
+00:00:53,057 --> 00:00:56,851
+Next: I will confirm the handoff
+after your approval.
+
+17
+00:00:57,253 --> 00:01:01,195
+He can review that recap before
+sharing it in his usual channel.
+
+18
+00:01:02,701 --> 00:01:05,862
+Try the same three lines on
+your next project.
+
+19
+00:01:05,897 --> 00:01:08,943
+Download the client kickoff checklist
+from the description,
+
+20
+00:01:08,943 --> 00:01:12,011
+so you know who can approve
+the work from day one.
