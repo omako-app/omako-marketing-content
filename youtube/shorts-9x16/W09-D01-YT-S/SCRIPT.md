@@ -6,7 +6,7 @@
 - **Pillar:** Proof and reviews
 - **Channel & Format:** YouTube / Short (9:16)
 - **Specs:** 1080 × 1920, 30 fps, 24–28s (28s cut)
-- **Dependencies:** W09-D01-IG-R (scenario); W09-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, link https://omako.app in the channel profile or use the fallback description below.
+- **Dependencies:** W09-D01-IG-R (scenario); W09-D02-YT-D (attach as Related video once public); publish on schedule. Until the demo is public, add https://omako.app as a channel profile link and use the fallback description below to direct viewers there.
 - **Demo data:** All client names, projects, and ₹ amounts are fictional and illustrative.
 
 ## Hook & Angle
@@ -38,6 +38,6 @@ Two messages say approved, but neither says which cover the client chose. [pause
 
 **Description:** Compare an unlabelled chat with a versioned approval record. Watch “Compare a scattered project and a recorded one” in Related video.
 
-**If the demo isn’t live, use instead:** Learn more about Omako at https://omako.app.
+**If the demo isn’t live, use instead:** Tap the Omako link (https://omako.app) on our channel profile to learn more.
 
 #ClientApprovals #ProjectRecords #FreelanceWorkflow #Omako
