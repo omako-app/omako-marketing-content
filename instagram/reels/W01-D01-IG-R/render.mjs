@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdir, mkdtemp, readFile, rename, rm } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, readFile, rename, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
@@ -204,6 +204,16 @@ async function buildMixedAudio(bedPath, mixedPath) {
   ])
 }
 
+async function moveFile(src, dest) {
+  try {
+    await rename(src, dest)
+  } catch (error) {
+    if (error.code !== 'EXDEV') throw error
+    await copyFile(src, dest)
+    await rm(src, { force: true })
+  }
+}
+
 async function render() {
   await mkdir(output, { recursive: true })
   const work = await mkdtemp(join(tmpdir(), `omako-${reelId}-`))
@@ -251,8 +261,8 @@ async function render() {
       '-vsync', 'vfr', '-threads', '2', join(work, 'frame-%02d.png'),
     ]).done
     await start('python3', [helper, 'contact', sheet, work, ...samples.map(s => s.join(':'))]).done
-    await rename(movie, join(output, `${reelId}.mp4`))
-    await rename(sheet, join(output, 'contact-sheet.png'))
+    await moveFile(movie, join(output, `${reelId}.mp4`))
+    await moveFile(sheet, join(output, 'contact-sheet.png'))
     console.log(`[${reelId}] Wrote output/${reelId}.mp4 and output/contact-sheet.png`)
   } finally {
     chrome?.cdp.close()
