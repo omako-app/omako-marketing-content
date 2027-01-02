@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omako — Status updates without the Sunday scramble</title>
+<style>
+  :root{--paper:#F5F4F0;--ink:#1A1A18;--muted:#5C5A54;--accent:#AE2A18;--rule:#DBD6CC;--white:#FFFDF9;--soft:#F5E4DE;--green:#285747;--blue:#2E4C70}
+  *{box-sizing:border-box}
+  body{margin:0;width:1920px;height:1080px;background:var(--paper);color:var(--ink);font:28px 'Liberation Sans',Arial,sans-serif}
+  main{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#EBE4D9 0%,transparent 52%),var(--paper)}
+  .mast,.foot{position:absolute;left:112px;right:112px;display:flex;justify-content:space-between;align-items:center}
+  .mast{top:56px;font-size:26px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  .brand{color:var(--accent);letter-spacing:-.05em;text-transform:none;font-size:45px;font-weight:800}
+  .mast span+span{color:var(--muted);font-size:21px}
+  .foot{top:914px;border-top:2px solid var(--rule);padding-top:19px;color:var(--muted);font-size:23px}
+  .folio,.eyebrow,.micro{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:22px}
+  .folio,.eyebrow{color:var(--accent)}
+  .eyebrow{margin:0 0 22px}
+  h1,h2,h3,p{margin:0}
+  h1{font-family:'Liberation Serif',Georgia,serif;font-size:103px;font-weight:400;line-height:.98;letter-spacing:-.048em}
+  .intro,.outro{position:absolute;inset:185px 112px 200px;display:grid;align-items:center;grid-template-columns:1.16fr .84fr;gap:90px}
+  .lead{color:var(--muted);font-size:32px;line-height:1.44;margin-top:33px;max-width:650px}
+  .channels{position:relative;padding:35px 0 30px 30px}
+  .channel{position:relative;width:550px;max-width:100%;padding:26px 35px;margin:0 0 22px;display:flex;align-items:center;gap:27px;background:var(--white);border:2px solid var(--rule);border-radius:23px;box-shadow:0 12px 35px #4B30200D}
+  .channel:nth-child(2){left:41px}
+  .channel:nth-child(3){left:18px}
+  .glyph{width:58px;height:58px;border-radius:15px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:31px;font-weight:700;flex:none}
+  .channel strong{display:block;font-size:31px}
+  .channel small{font-size:24px;color:var(--muted)}
+  .frame{position:absolute;top:150px;left:112px;right:112px;height:719px;border-radius:24px;overflow:hidden;background:var(--white);border:2px solid #CFC9BE;box-shadow:0 23px 60px #4B302015}
+  .framebar{height:68px;background:#F9F7F2;border-bottom:2px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 29px}
+  .dots{display:flex;gap:9px}
+  .dots i{border-radius:50%;background:#D0C7B9;width:13px;height:13px}
+  .framebar .micro{font-size:18px;color:var(--muted)}
+  .badge{padding:8px 14px;border:1px solid #D7BAAD;border-radius:100px;background:#FFF6F0;color:#7A3022;font-size:19px;font-weight:700;white-space:nowrap}
+  .app{height:calc(100% - 68px);display:grid;grid-template-columns:256px 1fr}
+  aside{padding:25px 18px;background:#F7F5F0;border-right:2px solid #E5E0D7}
+  .studio{font-size:26px;font-weight:700;margin:5px 12px 32px}
+  .menu{display:block;padding:13px 14px;border-radius:11px;font-size:23px;color:var(--muted);margin-bottom:5px}
+  .menu.active{font-weight:700;background:var(--soft);color:var(--accent)}
+  .work{padding:23px 33px 28px;min-width:0}
+  .crumb{font-size:23px;color:var(--muted);margin-bottom:17px}
+  .crumb strong{color:var(--accent)}
+  h2.project{font-size:44px;letter-spacing:-.035em}
+  .tabs{display:flex;gap:30px;margin-top:20px;border-bottom:2px solid var(--rule)}
+  .tabs span{padding:10px 2px 12px;font-size:24px;color:var(--muted);white-space:nowrap}
+  .tabs .selected{box-shadow:0 3px 0 var(--accent);color:var(--accent);font-weight:700}
+  .dashboard{display:grid;grid-template-columns:1.44fr 1fr;gap:24px;margin-top:30px}
+  .box{border:2px solid var(--rule);border-radius:16px;padding:23px;background:#FFFEFC}
+  .box h3{font-size:29px;margin-bottom:16px}
+  .box p{font-size:25px;line-height:1.42;color:var(--muted)}
+  .entry{border:2px solid var(--rule);border-radius:12px;min-height:67px;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:11px 16px 11px 19px;margin-top:12px;font-size:25px;font-weight:700}
+  .entry.focus{border-color:#BA503D;box-shadow:0 0 0 3px #F2D7CD}
+  .pill{padding:7px 13px;border-radius:50px;background:#EEEAE1;color:#575149;font-size:21px;font-weight:700;white-space:nowrap}
+  .pill.complete{background:#E2EEE7;color:var(--green)}
+  .pill.progress{background:#E6EDF4;color:var(--blue)}
+  .pill.wait{background:#FAE9D2;color:#744515}
+  .owner{position:absolute;top:800px;right:142px;background:var(--ink);color:var(--white);padding:15px 23px;border-radius:12px;font-size:24px}
+  .owner strong{color:#F8CEBF}
+  .recap{position:absolute;inset:163px 230px auto;min-height:670px;background:var(--white);border:2px solid var(--rule);border-radius:25px;box-shadow:0 21px 55px #4B302014;padding:48px 63px}
+  .recap-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:29px}
+  .recap h1{font-size:83px}
+  .recap-grid{margin-top:34px;border-top:2px solid var(--rule)}
+  .line{display:grid;grid-template-columns:172px 1fr;align-items:center;min-height:104px;border-bottom:2px solid var(--rule);font-size:36px}
+  .line strong{font-size:27px;color:var(--accent)}
+  .line.hidden{visibility:hidden}
+  .outro{gap:70px}
+  .outro h1{font-size:114px}
+  .site{margin-top:30px;font-size:28px;font-weight:700;color:var(--accent)}
+  .checklist{margin:0 36px 0 22px;background:var(--white);border:2px solid var(--rule);border-radius:23px;padding:40px;box-shadow:0 15px 50px #4B302011}
+  .checklist .glyph{width:69px;height:69px;margin-bottom:27px}
+  .checklist li{display:flex;align-items:center;gap:15px;list-style:none;font-size:27px;padding:19px 0;border-top:2px solid var(--rule)}
+  .checklist ul{margin:15px 0 0;padding:0}
+  .checkbox{display:inline-block;width:23px;height:23px;border:2px solid #BA8878;border-radius:5px;flex:none}
+</style>
+<main id="surface"></main>
+<script>
+  const id = document.getElementById('surface');
+  const shots = ['opening','workspace','overview','complete','progress','approvals','revision','recap','done','waiting','next','end'];
+  const sections = {
+    opening:[1,'Find the status in one place'],workspace:[1,'Find the status in one place'],
+    overview:[2,'Read the project overview'],complete:[2,'Read the project overview'],progress:[2,'Read the project overview'],
+    approvals:[3,'Check the approval record'],revision:[3,'Check the approval record'],
+    recap:[4,'Draft a three-line recap'],done:[4,'Draft a three-line recap'],waiting:[4,'Draft a three-line recap'],next:[4,'Draft a three-line recap'],
+    end:[5,'Start with the kickoff checklist']
+  };
+  const badge = '<span class="badge">Fictional workspace</span>';
+  const open = `<div class="intro"><div><p class="eyebrow">The weekly client update</p><h1>Status updates<br>without the<br>Sunday scramble</h1><p class="lead">Start with the project, not a hunt through old threads.</p></div><div class="channels">
+    <div class="channel"><span class="glyph">✉</span><div><strong>Email</strong><small>Decisions buried in threads</small></div></div>
+    <div class="channel"><span class="glyph">···</span><div><strong>Chat</strong><small>Quick replies, scattered context</small></div></div>
+    <div class="channel"><span class="glyph">▤</span><div><strong>Files</strong><small>More than one version</small></div></div></div></div>`;
+  const end = `<div class="outro"><div><p class="eyebrow">Start on day one</p><h1>Client kickoff<br>checklist</h1><p class="lead">Download from the description</p><p class="site">omako.app</p></div><div class="checklist"><span class="glyph">✓</span><p class="micro">At kickoff, agree on</p><ul><li><span class="checkbox"></span>Who can approve the work</li><li><span class="checkbox"></span>Which deliverable they review</li><li><span class="checkbox"></span>Where to share the recap</li></ul></div></div>`;
+  function buildRecap(count) {
+    const rows = [['Done:','Brand direction'],['Waiting:',"Priya's decision on label concepts v2"],['Next:','Confirm the handoff after approval']];
+    return `<article class="recap"><header class="recap-head"><span class="micro">Separate note · Studio Kora</span>${badge}</header><h1>Weekly recap — draft</h1><div class="recap-grid">${rows.map(([label,body],i)=>`<div class="line ${i>=count?'hidden':''}"><strong>${label}</strong><span>${body}</span></div>`).join('')}</div></article>`;
+  }
+  function entry(label,status,type='',focus=false) {
+    return `<div class="entry ${focus?'focus':''}"><span>${label}</span><span class="pill ${type}">${status}</span></div>`;
+  }
+  function workspace(shot) {
+    const tab = {approvals:'Approvals',revision:'Revisions'}[shot] || 'Overview';
+    let card;
+    if (shot==='approvals') {
+      card = `<div class="box"><h3>Milestone coverage</h3>${entry('Brand direction','✓ Approval recorded','complete')}${entry('Label concepts','No approval recorded','wait',true)}</div>
+      <div class="box"><h3>Client Approvals</h3><p>Find the sign-off record for each milestone before calling it done.</p></div>`;
+    } else if (shot==='revision') {
+      card = `<div class="box"><h3>Deliverable submissions</h3>${entry('Label concepts v2','Submitted','progress',true)}<p style="margin-top:20px">Linked milestone: Label concepts</p></div>
+      <div class="box"><h3>Review context</h3><p>Version sent for review: v2.</p></div>`;
+    } else {
+      card = `<div class="box"><h3>Milestone summary</h3>${entry('Brand direction','✓ Complete','complete',shot==='complete')}${entry('Label concepts','In progress','progress',shot==='progress')}</div>
+      <div class="box"><h3>Project progress</h3><p>1 of 2 milestones complete</p></div>`;
+    }
+    return `<article class="frame"><header class="framebar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="micro">Omako · Desktop walkthrough</span>${badge}</header>
+      <div class="app"><aside><div class="studio">Studio Kora</div>${['Dashboard','Clients','Proposals','Projects','Invoices'].map(name=>`<span class="menu ${name==='Projects'?'active':''}">${name}</span>`).join('')}</aside><div class="work"><p class="crumb"><strong>Projects</strong> <span aria-hidden="true">/</span> Verve Botanics</p><h2 class="project">Verve Botanics — Brand refresh</h2><nav class="tabs" aria-label="Project tabs">${['Overview','Timeline','Invoices','Revisions','Approvals'].map(name=>`<span class="${name===tab?'selected':''}">${name}</span>`).join('')}</nav><section class="dashboard">${card}</section></div></div></article>
+      ${shot==='revision'?'<div class="owner">Decision owner: <strong>Priya</strong></div>':''}`;
+  }
+  window.setShot = shot => {
+    if (!shots.includes(shot)) throw Error('Unknown shot: ' + shot);
+    const [index,section] = sections[shot];
+    const stage = shot==='opening'?open : shot==='end'?end : index===4?buildRecap(['recap','done','waiting','next'].indexOf(shot)) : workspace(shot);
+    id.innerHTML = `<header class="mast"><span class="brand">omako</span><span>Freelancer workflow · Demo</span></header>${stage}<footer class="foot"><span><span class="folio">0${index} / 05</span> &nbsp;·&nbsp; ${section}</span>${index===1 && shot==='opening' || index===5 ? '' : '<span>Illustrated product walkthrough</span>'}</footer>`;
+  };
+  window.setShot('opening');
+</script>
+</html>
