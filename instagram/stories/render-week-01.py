@@ -1,6 +1,7 @@
 """Render locally with Python 3.10+, Pillow and fonttools[woff]."""
 
 import base64
+import os
 import re
 from functools import cache
 from io import BytesIO
@@ -63,6 +64,29 @@ def font(size, weight=500, family="Inter"):
     result = ImageFont.truetype(BytesIO(face(family)), size)
     result.set_variation_by_axes([weight])
     return result
+
+
+@cache
+def rupee_font(size):
+    windows_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+    candidates = (
+        "DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/Library/Fonts/Arial.ttf",
+        windows_fonts / "segoeui.ttf",
+        windows_fonts / "arial.ttf",
+    )
+    for candidate in candidates:
+        try:
+            face = ImageFont.truetype(str(candidate), size)
+        except OSError:
+            continue
+        glyph = face.getmask("₹")
+        if glyph.getbbox() and bytes(glyph) != bytes(face.getmask("\U0010ffff")):
+            return face, "₹"
+    return ImageFont.load_default(size=size), "INR "
 
 
 def text(draw, xy, value, size, color=INK, weight=500, family="Inter", align="left"):
@@ -159,9 +183,9 @@ def worked_example(draw, day, body):
     kicker(draw, 429, "Worked example")
     text(draw, (88, 496), f"{name} · {city}", 63, INK, 800, "Plus Jakarta Sans")
     # The embedded Latin subsets omit the rupee sign.
-    rupee = ImageFont.truetype("DejaVuSans.ttf", 37)
-    draw.text((88, 586), project[0], font=rupee, fill=MUTED, anchor="ls")
-    draw.text((88 + rupee.getlength(project[0]), 586), project[1:],
+    rupee, symbol = rupee_font(37)
+    draw.text((88, 586), symbol, font=rupee, fill=MUTED, anchor="ls")
+    draw.text((88 + rupee.getlength(symbol), 586), project[1:],
               font=font(37), fill=MUTED, anchor="ls")
     pill(draw, 88, 628, "Illustrative fictional example", fill="#eeeadf")
 
