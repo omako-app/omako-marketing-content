@@ -1,0 +1,10 @@
+﻿Section,Invoice reference,Client,Receipt timing,Invoice total (₹),Cash received (₹),TDS withheld (₹),Balance (₹),Evidence reference,Usage note
+Blank template,,,,,,,,,Enter one record per row. Duplicate this row as needed.
+Illustrative example,INV-014,Gulmohar Studio,Week 2 / part receipt,20000,8000,2000,10000,Arjun Menon: receipt R-014; client confirmation T-014,"Illustrative only: all names, businesses, references, dates or timings, and INR amounts in the examples are fictional."
+Illustrative example,INV-017,Nila Ceramics,Week 3 / settled,12000,12000,0,0,Arjun Menon: receipt R-017; no TDS reported,"Illustrative only: all names, businesses, references, dates or timings, and INR amounts in the examples are fictional."
+Usage notes,,,,,,,,,"The Blank template sheet has 24 ready-to-use rows. If you need more, insert a row above the last entry row and copy the Balance formula from the row above into the new row."
+Usage notes,,,,,,,,,CSV: filter Section to Blank template and drop the Section and Usage note columns before importing elsewhere. Replace the empty row or duplicate it. CSV values are plain numbers in INR; it does not recalculate.
+Usage notes,,,,,,,,,"Use one row per invoice. Enter cumulative cash received and confirmed TDS withheld for that invoice, not a new row per receipt."
+Usage notes,,,,,,,,,"Balance = invoice total minus cash received minus TDS withheld. A negative balance is a cue to check for overpayment, credits or entry errors."
+Usage notes,,,,,,,,,"Clients pay outside Omako using the freelancer's UPI ID or bank details. Record full or partial payments and confirmed TDS, and keep evidence in a private folder."
+Usage notes,,,,,,,,,This log and any CSV export support recordkeeping and filing prep only. They do not file returns; verify treatment with a CA.

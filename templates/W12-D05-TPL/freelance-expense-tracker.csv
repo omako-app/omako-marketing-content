@@ -1,0 +1,10 @@
+﻿Section,Expense date,Category,Description / supplier,Client / project,Paid amount (₹),Receipt reference,Billable?,Reimbursement record,Usage note
+Blank template,,,,,,,,,Enter one record per row. Duplicate this row as needed.
+Illustrative example,Week 1 / Day 2,Travel,Site visit cab,Meera Rao / Nila Ceramics,850,Private folder: RC-01,Yes,Approved; not yet invoiced,"Illustrative only: all names, businesses, references, dates or timings, and INR amounts in the examples are fictional."
+Illustrative example,Week 1 / Day 4,Software,Monthly design tool,Business overhead,1200,Private folder: RC-02,No,Not applicable,"Illustrative only: all names, businesses, references, dates or timings, and INR amounts in the examples are fictional."
+Usage notes,,,,,,,,,Use the XLSX to edit with formatting and any formulas. Add rows by inserting above the last entry row to extend any totals.
+Usage notes,,,,,,,,,CSV: filter Section to Blank template and drop the Section and Usage note columns before importing elsewhere. Replace the empty row or duplicate it. CSV values are plain numbers in INR; it does not recalculate.
+Usage notes,,,,,,,,,"This is an external ledger, not a built-in Omako expense ledger. Invoicing an agreed client reimbursement is a separate workflow."
+Usage notes,,,,,,,,,"Add one row per expense. Use a consistent date format and currency; this workbook totals INR only. Store a private reference to the receipt, not sensitive data."
+Usage notes,,,,,,,,,"Mark Billable? Yes only after confirming the reimbursement terms with the client. The billable total tracks candidate expenses, not what has been collected."
+Usage notes,,,,,,,,,"Use this for records and filing prep, not for filing returns or deciding which expenses are deductible."
