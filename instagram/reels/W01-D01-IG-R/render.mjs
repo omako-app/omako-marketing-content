@@ -209,8 +209,15 @@ async function moveFile(src, dest) {
     await rename(src, dest)
   } catch (error) {
     if (error.code !== 'EXDEV') throw error
-    await copyFile(src, dest)
-    await rm(src, { force: true })
+    const tmpDest = `${dest}.${process.pid}.tmp`
+    try {
+      await copyFile(src, tmpDest)
+      await rename(tmpDest, dest)
+      await rm(src, { force: true })
+    } catch (copyError) {
+      await rm(tmpDest, { force: true }).catch(() => {})
+      throw copyError
+    }
   }
 }
 
