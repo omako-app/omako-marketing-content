@@ -1,0 +1,127 @@
+1
+00:00:00,227 --> 00:00:03,523
+Before you invite anyone,
+ask two questions.
+
+2
+00:00:03,955 --> 00:00:05,693
+Who should receive the invoice,
+
+3
+00:00:05,841 --> 00:00:08,795
+and who can decide whether
+the work is approved?
+
+4
+00:00:09,091 --> 00:00:12,818
+At fictional Verve Botanics,
+those are different people.
+
+5
+00:00:13,068 --> 00:00:16,795
+Amit handles billing, while Priya
+reviews the brand work.
+
+6
+00:00:17,057 --> 00:00:20,977
+The distinction matters more
+than which title either of them has.
+
+7
+00:00:21,568 --> 00:00:25,102
+Open the client from Clients,
+then go to Contacts.
+
+8
+00:00:25,375 --> 00:00:30,432
+Add Amit and enter the billing address
+for the inbox he actually checks.
+
+9
+00:00:30,580 --> 00:00:32,477
+Here we use a fictional email.
+
+10
+00:00:32,886 --> 00:00:35,330
+Save and check the row before moving on.
+
+11
+00:00:35,886 --> 00:00:38,125
+Adding a contact records their details;
+
+12
+00:00:38,443 --> 00:00:40,500
+it does not give them portal access.
+
+13
+00:00:41,080 --> 00:00:43,773
+Check that Priya has her own
+contact entry.
+
+14
+00:00:44,102 --> 00:00:48,534
+Ask the client to confirm in writing
+that she can approve the label concepts.
+
+15
+00:00:48,886 --> 00:00:52,716
+Put that agreement in your kickoff notes
+so you can refer back to it.
+
+16
+00:00:52,955 --> 00:00:55,057
+The note records who was agreed on;
+
+17
+00:00:55,114 --> 00:00:57,432
+it does not change the
+portal permissions.
+
+18
+00:00:58,023 --> 00:01:02,409
+When Priya needs to see the work,
+click Invite beside her record.
+
+19
+00:01:02,659 --> 00:01:06,261
+She signs in using a code
+sent to that exact inbox.
+
+20
+00:01:06,443 --> 00:01:10,091
+A forwarded invitation does not give
+another person access.
+
+21
+00:01:10,352 --> 00:01:14,477
+Leave Amit uninvited unless he
+also needs the client portal,
+
+22
+00:01:14,625 --> 00:01:17,920
+then invite his own address
+after confirming what he may see.
+
+23
+00:01:18,432 --> 00:01:21,614
+Before sharing a deliverable,
+check the name on the request
+
+24
+00:01:21,614 --> 00:01:24,102
+and the address on the invitation.
+
+25
+00:01:24,307 --> 00:01:28,625
+If an inbox is wrong, correct the
+contact before issuing a new invite.
+
+26
+00:01:28,864 --> 00:01:31,932
+For the questions you can ask
+before the project starts,
+
+27
+00:01:32,034 --> 00:01:34,909
+download the client kickoff checklist
+from the description.

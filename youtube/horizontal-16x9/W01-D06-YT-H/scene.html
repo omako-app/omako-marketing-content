@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omako — Set up a contact and approval owner</title>
+<style>
+  :root{--paper:#F5F4F0;--ink:#1A1A18;--muted:#5C5A54;--accent:#AE2A18;--rule:#DBD6CC;--white:#FFFDF9;--soft:#F5E4DE;--green:#285747}
+  *{box-sizing:border-box}
+  body{margin:0;width:1920px;height:1080px;color:var(--ink);font:28px 'Liberation Sans',Arial,sans-serif}
+  main{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#EBE4D9 0%,transparent 52%),var(--paper)}
+  h1,h2,h3,p{margin:0}
+  h1{font:400 96px/.98 'Liberation Serif',Georgia,serif;letter-spacing:-.048em}
+  .mast,.foot{position:absolute;left:112px;right:112px;display:flex;justify-content:space-between;align-items:center}
+  .mast{top:54px}
+  .brand{color:var(--accent);letter-spacing:-.05em;font-size:45px;font-weight:800}
+  .micro,.eyebrow,.folio{font-size:21px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .micro{color:var(--muted)}
+  .eyebrow,.folio{color:var(--accent)}
+  .eyebrow{margin-bottom:22px}
+  .foot{top:890px;border-top:2px solid var(--rule);padding-top:19px;color:var(--muted);font-size:23px}
+  .lead{margin-top:30px;color:var(--muted);font-size:33px;line-height:1.4}
+  .intro,.outro{position:absolute;inset:155px 112px 213px;display:grid;grid-template-columns:1.1fr .9fr;gap:75px;align-items:center}
+  .card,.box,.note,.code{background:var(--white);border:2px solid var(--rule);border-radius:22px}
+  .card{padding:36px 40px;box-shadow:0 15px 50px #4B302011}
+  .role,.check{display:flex;gap:22px;align-items:center;padding:20px 0;border-top:2px solid var(--rule)}
+  .role:first-of-type,.check:first-of-type{margin-top:19px}
+  .role strong,.contact strong{display:block;font-size:31px}
+  .role small,.contact small{display:block;margin-top:5px;color:var(--muted);font-size:25px}
+  .glyph,.avatar{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:15px;background:var(--soft);color:var(--accent);font-size:30px;font-weight:700}
+  .frame{position:absolute;inset:145px 112px auto;height:700px;border:2px solid #CFC9BE;border-radius:24px;overflow:hidden;background:var(--white);box-shadow:0 23px 60px #4B302015}
+  .framebar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#F9F7F2;border-bottom:2px solid var(--rule)}
+  .dots{display:flex;gap:9px}
+  .dots i{width:13px;height:13px;background:#D0C7B9;border-radius:50%}
+  .badge{padding:8px 14px;border:1px solid #D7BAAD;border-radius:100px;background:#FFF6F0;color:#7A3022;font-size:19px;font-weight:700;white-space:nowrap}
+  .app{display:grid;grid-template-columns:250px 1fr;height:calc(100% - 64px)}
+  aside{padding:29px 18px;background:#F7F5F0;border-right:2px solid #E5E0D7}
+  .studio{padding:0 14px;margin-bottom:26px;font-weight:700}
+  .menu{display:block;padding:13px 14px;margin-bottom:5px;border-radius:11px;font-size:24px;color:var(--muted)}
+  .menu.active{background:var(--soft);color:var(--accent);font-weight:700}
+  .work{padding:29px 35px}
+  .crumb{margin-bottom:13px;color:var(--muted);font-size:22px}
+  .crumb strong{color:var(--accent)}
+  .work h2{font-size:45px;letter-spacing:-.035em}
+  .tabs{display:flex;gap:31px;margin:17px 0 26px;border-bottom:2px solid var(--rule)}
+  .tabs span{padding:7px 2px 11px;color:var(--muted);font-size:23px}
+  .tabs .selected{box-shadow:0 3px 0 var(--accent);color:var(--accent);font-weight:700}
+  .split{display:grid;grid-template-columns:1.6fr 1fr;gap:25px;align-items:start}
+  .box{padding:22px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}
+  .box h3{font-size:30px}
+  .box p,.note p,.code p{color:var(--muted);font-size:26px;line-height:1.42}
+  .box h3+p,.note h2+p,.code h2+p{margin-top:12px}
+  .contact{display:flex;align-items:center;gap:15px;padding:13px;margin-top:12px;border:2px solid var(--rule);border-radius:12px}
+  .contact strong{font-size:27px}
+  .contact small{font-size:23px}
+  .contact .pill{margin-left:auto}
+  .focus{border-color:#BA503D;box-shadow:0 0 0 3px #F2D7CD}
+  .action,.pill{display:inline-block;padding:8px 13px;border:1px solid #D6CFC4;border-radius:9px;font-size:21px;font-weight:700;white-space:nowrap}
+  .primary{background:var(--accent);color:white;border-color:var(--accent)}
+  .pending{background:#FAE9D2;color:#744515;border-color:#EAD1AD}
+  .access{background:#E2EEE7;color:var(--green);border-color:#C9DED1}
+  .editorial{border-left:5px solid #BA503D}
+  .editorial .micro{display:block;margin-bottom:11px;color:var(--accent);font-size:17px}
+  .field{padding:10px 15px;margin:5px 0 13px;border:2px solid var(--rule);border-radius:9px;font-size:26px}
+  .field-label{display:block;font-weight:700;font-size:20px}
+  .form-actions{text-align:right}
+  .note,.code{position:absolute;inset:187px 258px auto;padding:47px 60px;box-shadow:0 21px 55px #4B302014}
+  .note h2,.code h2{font:400 71px/1 'Liberation Serif',Georgia,serif;letter-spacing:-.04em}
+  .note-row{display:grid;grid-template-columns:210px 1fr;gap:18px;padding:22px 0;margin-top:15px;border-top:2px solid var(--rule);font-size:33px}
+  .note-row strong{color:var(--accent);font-size:25px;align-self:center}
+  .code{inset:196px 459px auto;text-align:center}
+  .code .badge{display:inline-block;margin-bottom:25px}
+  .code .digits{display:flex;justify-content:center;gap:13px;margin:25px 0}
+  .code .digits span{display:grid;place-items:center;width:67px;height:68px;border:2px solid var(--rule);border-radius:10px;font-size:32px;color:var(--accent)}
+  .check{font-size:30px}
+  .tick{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:10px;background:#E2EEE7;color:var(--green);font-size:25px;font-weight:700;flex:none}
+  .site{margin-top:23px;color:var(--accent);font-size:26px;font-weight:700}
+</style>
+<main id="surface"></main>
+<script>
+  const surface = document.getElementById('surface');
+  const chapters = ['Start with two jobs','Add the billing contact','Confirm the approver','Invite the right inbox','Check before you share'];
+  const badge = '<span class="badge">Fictional workspace</span>';
+  const amit = ['Amit Kulkarni','amit@example.test'];
+  const priya = ['Priya Nair','priya@example.test'];
+  const statuses = {Invite:'',Invited:'pending','Has access':'access'};
+  const contact = ([name,email], status = 'Invite', focus = '') => `<div class="contact ${focus?'focus':''}"><span class="avatar" aria-hidden="true">${name[0]}</span><div><strong>${name}</strong><small>${email}</small></div><span class="pill ${statuses[status]} ${focus==='action'?'primary':''}">${status}</span></div>`;
+  const editorial = (title, body) => `<section class="box editorial"><span class="micro">Walkthrough note</span><h3>${title}</h3><p>${body}</p></section>`;
+  const checks = (label, items) => `<div class="card"><p class="micro">${label}</p>${items.map(item=>`<div class="check"><span class="tick" aria-hidden="true">✓</span>${item}</div>`).join('')}</div>`;
+  const opening = `<div class="intro"><div><p class="eyebrow">Omako help · Client setup</p><h1>Set up a contact<br>and approval owner</h1><p class="lead">Who receives the invoice?<br>Who can approve the work?</p></div><div class="card"><p class="micro">Verve Botanics · Two jobs</p><div class="role"><span class="glyph">A</span><div><strong>Amit Kulkarni</strong><small>Billing contact</small></div></div><div class="role"><span class="glyph">P</span><div><strong>Priya Nair</strong><small>Approval owner</small></div></div></div></div>`;
+  const note = `<article class="note"><div class="bar"><span class="micro">Separate kickoff note · Studio Kora</span>${badge}</div><h2>Approval owner</h2><div class="note-row"><strong>Contact</strong><span>Priya Nair</span></div><div class="note-row"><strong>Can approve</strong><span>Label concepts</span></div><p>Records the client’s agreement. Does not change portal access.</p></article>`;
+  const code = `<article class="code">${badge}<h2>Enter your sign-in code</h2><p>Code sent to <strong>priya@example.test</strong></p><div class="digits" aria-label="Masked six-digit code">${'<span>•</span>'.repeat(6)}</div><p>Only the invited inbox can sign in.</p></article>`;
+  function workspace(shot) {
+    const tabs = ['Details','Contacts','Addresses'];
+    let content;
+    if (shot==='client') {
+      content = `<section class="box"><h3>Client details</h3><p>Verve Botanics</p></section>${editorial('Billing: Amit','Decisions: Priya. Agree on each person’s job at kickoff.')}`;
+    } else if (shot==='add') {
+      content = `<section class="box"><div class="bar"><h3>Add contact</h3></div><span class="field-label">Name</span><div class="field">Amit Kulkarni</div><span class="field-label">Email</span><div class="field focus">amit@example.test</div><div class="form-actions"><span class="action primary">Add contact</span></div></section>${editorial('Use the billing inbox','Enter the email address that Amit actually checks. This example uses a fictional address.')}`;
+    } else {
+      const rows = contact(priya, shot==='compare'?'Has access':'Invite', {priya:'row',invite:'action'}[shot]) + (shot==='contacts'?'':contact(amit,'Invite',shot==='saved'?'row':''));
+      const callouts = {
+        contacts:['Add the billing contact','Go to Contacts and choose Add contact.'],
+        saved:['Saved, not invited','Adding a contact records their details. It does not give them portal access.'],
+        priya:['Check Priya has her own entry','Ask the client to confirm who can approve the label concepts.'],
+        invite:['Invite Priya only','Choose Invite next to the person who needs the portal.'],
+        compare:['Amit is still uninvited','Invite his own inbox only if he also needs portal access.']
+      };
+      content = `<section class="box"><div class="bar"><h3>Contacts</h3><span class="action ${shot==='contacts'?'primary':''}">+ Add contact</span></div>${rows}</section>${editorial(...callouts[shot])}`;
+    }
+    return `<article class="frame"><header class="framebar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="micro">Omako · Desktop walkthrough</span>${badge}</header><div class="app"><aside><div class="studio">Studio Kora</div>${['Dashboard','Clients','Proposals','Projects','Invoices'].map(name=>`<span class="menu ${name==='Clients'?'active':''}">${name}</span>`).join('')}</aside><div class="work"><p class="crumb"><strong>Clients</strong> / Verve Botanics</p><h2>Verve Botanics</h2><nav class="tabs" aria-label="Client tabs">${tabs.map(name=>`<span class="${name===(shot==='client'?'Details':'Contacts')?'selected':''}">${name}</span>`).join('')}</nav><div class="split">${content}</div></div></div></article>`;
+  }
+  const review = `<div class="outro"><div><p class="eyebrow">Before sending a deliverable</p><h1>Check before<br>you share</h1><p class="lead">Match the name on the request to the email on the invitation.</p></div>${checks('Ready to share',['Billing contact saved','Approval owner confirmed','Access checked'])}</div>`;
+  const end = `<div class="outro"><div><p class="eyebrow">Start on day one</p><h1>Client kickoff<br>checklist</h1><p class="lead">Download from the description</p><p class="site">omako.app</p></div>${checks('At kickoff, agree on',['Who handles billing','Who approves the work','Who needs portal access'])}</div>`;
+  const shots = {
+    opening:[0,()=>opening], client:[0,()=>workspace('client')],
+    contacts:[1,()=>workspace('contacts')], add:[1,()=>workspace('add')], saved:[1,()=>workspace('saved')],
+    priya:[2,()=>workspace('priya')], note:[2,()=>note],
+    invite:[3,()=>workspace('invite')], code:[3,()=>code], compare:[3,()=>workspace('compare')],
+    review:[4,()=>review], end:[4,()=>end]
+  };
+  window.setShot = shot => {
+    if (!Object.hasOwn(shots,shot)) throw new Error('Unknown shot: '+shot);
+    const [index,draw] = shots[shot];
+    surface.innerHTML = `<header class="mast"><span class="brand">omako</span><span class="micro">Freelancer workflow · Help</span></header>${draw()}<footer class="foot"><span><span class="folio">0${index+1} / 05</span> &nbsp;·&nbsp; ${chapters[index]}</span><span>${['opening','review','end'].includes(shot)?badge:'Illustrated product walkthrough'}</span></footer>`;
+  };
+  window.setShot('opening');
+</script>
+</html>
