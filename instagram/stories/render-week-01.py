@@ -45,7 +45,7 @@ ACTION_LINES = {
 
 @cache
 def face(family):
-    declarations = re.findall(r"@font-face\s*\{([^}]+)\}", FONT_SOURCE.read_text())
+    declarations = re.findall(r"@font-face\s*\{([^}]+)\}", FONT_SOURCE.read_text(encoding="utf-8"))
     block = next(
         css for css in declarations
         if f"'{family}'" in css and "U+0000-00FF" in css
@@ -264,7 +264,7 @@ def sticker_guide(canvas, tag, prompt, options, dark):
 
 def render_day(day):
     folder = ROOT / f"W01-D{day:02}-IG-ST"
-    brief = (folder / "stories.md").read_text()
+    brief = (folder / "stories.md").read_text(encoding="utf-8")
     title = brief.splitlines()[0].removeprefix("# ").replace("sunday", "Sunday")
     source = brief.split("## Claims & guardrails check")[0]
     parts = re.split(r"^### Frame \d+ — (.+)\n", source, flags=re.M)[1:]
@@ -295,7 +295,7 @@ def render_day(day):
         text(draw, (1400, 963), "Hold until the live W01-D05-TPL link is verified.",
              19, RED, 650, align="right")
     sheet.save(output / "contact-sheet.png", optimize=True)
-    print(f"{folder.name}: {total} frames, {SIZE[0]}×{SIZE[1]} px · {output.relative_to(ROOT)}/contact-sheet.png")
+    print(f"{folder.name}: {total} frames, {SIZE[0]}x{SIZE[1]} px - {output.relative_to(ROOT)}/contact-sheet.png")
 
 
 if __name__ == "__main__":
