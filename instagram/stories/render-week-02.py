@@ -36,10 +36,11 @@ HIGHLIGHTS = (
 
 
 @cache
-def face(family):
+def face(family, extended):
     css = FONT_SOURCE.read_text(encoding="utf-8")
     blocks = re.findall(r"@font-face\s*\{([^}]+)\}", css)
-    block = next(part for part in blocks if f"'{family}'" in part and "U+0000-00FF" in part)
+    subset = "U+0100-02BA" if extended else "U+0000-00FF"
+    block = next(part for part in blocks if f"'{family}'" in part and subset in part)
     data = re.search(r"base64,([^)]*)", block)[1]
     result = BytesIO()
     with TTFont(BytesIO(base64.b64decode(data))) as source:
@@ -49,23 +50,10 @@ def face(family):
 
 
 @cache
-def font(size, weight, family):
-    result = ImageFont.truetype(BytesIO(face(family)), size)
+def font(size, weight, family, extended=False):
+    result = ImageFont.truetype(BytesIO(face(family, extended)), size)
     result.set_variation_by_axes([weight])
     return result
-
-
-@cache
-def rupee_font(size, weight):
-    for name in ("DejaVuSans-Bold.ttf" if weight >= 650 else "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Arial.ttf"):
-        try:
-            candidate = ImageFont.truetype(name, size)
-        except OSError:
-            continue
-        glyph = candidate.getmask("₹")
-        if glyph.getbbox() and bytes(glyph) != bytes(candidate.getmask("\U0010ffff")):
-            return candidate
-    raise RuntimeError("Install a local font with the rupee sign (such as DejaVu Sans).")
 
 
 def runs(value, size, weight, family, color=INK, emphasis=(), accent=RED):
@@ -74,7 +62,7 @@ def runs(value, size, weight, family, color=INK, emphasis=(), accent=RED):
     for i, part in enumerate(parts):
         for item in re.split("(₹)", part):
             if item:
-                use_font = rupee_font(size, weight) if item == "₹" else font(size, weight, family)
+                use_font = font(size, weight, family, extended=item == "₹")
                 yield item, use_font, accent if i % 2 else color
 
 
